@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ENCABEZADO SUPERIOR (SIN CAMBIOS) -->
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txt_titulo_pelicula_butacas_main"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/scale_16"
+        android:text="@string/txt_titulo_butaca"
+        android:textSize="@dimen/text_title_header"
+        android:textStyle="bold"
+        app:layout_constraintStart_toEndOf="@id/btn_volver"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/btn_volver"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/scale_16"
+        android:layout_marginTop="@dimen/scale_16"
+        android:background="@android:color/transparent"
+        android:contentDescription="@string/descripcion_btn_volver"
+        android:padding="15dp"
+        android:src="@drawable/arrow_left"
+        app:layout_constraintBottom_toBottomOf="@+id/txt_titulo_pelicula_butacas_main"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txt_titulo_pelicula_butacas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/scale_16"
+        android:text="@string/titulo_pelicula_placeholder"
+        android:textSize="@dimen/text_subtitle"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/txt_titulo_pelicula_butacas_main" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_ver_detalle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/txt_ver_detalle"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@+id/txt_titulo_pelicula_butacas"
+        app:layout_constraintTop_toBottomOf="@+id/btn_volver" />
+
+    <!-- INDICADOR DE PASOS (SIN CAMBIOS) -->
+    <LinearLayout
+        android:id="@+id/linearLayout"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/btn_ver_detalle"
+        app:layout_constraintBottom_toTopOf="@id/lista_asientos_pelicula_butacas"
+        android:padding="@dimen/scale_16">
+
+        <ImageView
+            android:id="@+id/imageView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/seat" />
+
+        <ImageView
+            android:id="@+id/imageView2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/ticket_confirmation"
+            android:alpha="0.5"/>
+
+        <ImageView
+            android:id="@+id/imageView3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@drawable/wallet"
+            android:alpha="0.5"/>
+    </LinearLayout>
+
+    <!-- ===== NUEVO: INDICADOR DE PANTALLA ===== -->
+    <View
+        android:id="@+id/view_pantalla"
+        android:layout_width="0dp"
+        android:layout_height="4dp"
+        android:layout_marginStart="48dp"
+        android:layout_marginEnd="48dp"
+        android:background="@color/design_default_color_primary"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/linearLayout" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/txt_pantalla"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Pantalla"
+        android:textAllCaps="true"
+        android:textSize="12sp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/view_pantalla" />
+
+    <!-- ===== RECYCLERVIEW DE ASIENTOS (AJUSTADO) ===== -->
+    <!-- Se ajustaron las constraints para hacer espacio a la pantalla y la leyenda -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/lista_asientos_pelicula_butacas"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/leyenda_asientos"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/txt_pantalla"
+        tools:itemCount="32"
+        tools:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
+        tools:spanCount="8"
+        tools:listitem="@layout/item_asiento"/>
+
+    <!-- ===== NUEVO: LEYENDA DE COLORES DE ASIENTOS ===== -->
+    <LinearLayout
+        android:id="@+id/leyenda_asientos"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingBottom="16dp"
+        app:layout_constraintBottom_toTopOf="@+id/btn_continuar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <!-- Leyenda: Seleccionado -->
+        <View
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:background="#4CAF50" /> <!-- Verde -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="16dp"
+            android:text="Seleccionado" />
+
+        <!-- Leyenda: Disponible -->
+        <View
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:background="#BDBDBD" /> <!-- Gris -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="16dp"
+            android:text="Disponible" />
+
+        <!-- Leyenda: Ocupado -->
+        <View
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:background="#F44336" /> <!-- Rojo -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:text="Ocupado" />
+    </LinearLayout>
+
+    <!-- BOTÓN CONTINUAR (SIN CAMBIOS) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_continuar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="@string/btn_continuar"
+        app:cornerRadius="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+   <LinearLayout
+        android:id="@+id/headerUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:background="?attr/colorPrimary">
+
+        <TextView
+            android:id="@+id/nombreUsuario"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Tus Datos"
+            android:textColor="?attr/colorOnPrimary"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"/>
+    </LinearLayout>
+
+
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayoutCuenta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:tabIndicatorFullWidth="true"
+        app:tabIndicatorAnimationMode="linear"
+        app:tabIndicatorColor="@color/design_default_color_error"
+        app:tabSelectedTextColor="@color/design_default_color_error"
+        app:tabTextColor="@android:color/darker_gray" />
+
+    <!--Contenedor de fragments-->
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/vpCuenta"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+</LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <!--<?xml version="1.0" encoding="utf-8"?>
+    <LinearLayout
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@android:color/white"> <! Fondo blanco para el contenido -->
+
+    <!-- 1. CONTENEDOR SUPERIOR: Nombre del Usuario (Simulando una barra simple) -->
+    <!--<LinearLayout
+        android:id="@+id/headerUsuario"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="16dp"
+        android:gravity="center_vertical"
+        android:background="?attr/colorPrimary"> <! Usa el color principal del tema -->
+
+    <!--<TextView
+        android:id="@+id/nombreUsuario"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Nombre Usuario"
+        android:textColor="?attr/colorOnPrimary"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginStart="8dp"/>
+</LinearLayout>
+
+<! 2. PESTAÑAS: TabLayout para MisDatos / MisCompras -->
+    <!-- Se deja un fondo más claro para diferenciar del encabezado, como en la imagen. -->
+    <!--<com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayoutCuenta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@android:color/white"
+        app:tabMode="fixed"
+        app:tabGravity="fill"
+        app:tabIndicatorColor="?attr/colorPrimary"
+        app:tabSelectedTextColor="?attr/colorPrimary"
+        app:tabTextColor="?attr/colorSecondaryVariant" >
+
+    </com.google.android.material.tabs.TabLayout>
+
+    <! 3. CONTENIDO: ViewPager2 para los Fragments de cada pestaña -->
+    <!--<androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/viewPagerCuenta"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"/>
+
+</LinearLayout>-->

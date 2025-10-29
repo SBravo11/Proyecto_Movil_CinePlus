@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/inicioFragment"
+        android:title="@string/bottom_inicio"
+        android:icon="@drawable/icono_inicio_24"/>
+
+    <item
+        android:id="@+id/cineFragment"
+        android:title="@string/bottom_cines"
+        android:icon="@drawable/icono_cine_24"/>
+
+    <item
+        android:id="@+id/dulceriaFragment"
+        android:title="@string/bottom_dulceria"
+        android:icon="@drawable/icono_dulceria_24"/>
+
+    <item
+        android:id="@+id/cuentaFragment"
+        android:title="@string/bottom_cuenta"
+        android:icon="@drawable/icono_cuenta_24"/>
+
+</menu>

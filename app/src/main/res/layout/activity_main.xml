@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".ui.MainActivity">
+
+    <!--coreKtx = "1.17.0", algo de gradle no se que, que
+    estaba en 8.10.1 (creo) y se cambio a 8.11.1 (yo no
+    toque nada solo le di a arreglar errores que me salian)-->
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/navHostFragment"
+        android:name="androidx.navigation.fragment.NavHostFragment"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:defaultNavHost="true"
+        app:layout_constraintBottom_toTopOf="@+id/bnFragments"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navGraph="@navigation/grafico_navegacion_principal" />
+    <!--
+    -navGraph -> Indica el archivo.xml del grafico de navegacion que el NavHostFragment debe usar,
+    para que sepa qué pantallas existen y cómo se conectan.
+    -defaultNavHost -> Le dice a Android que este NavHostFragment debe manejar el botón Atrás del sistema.
+    -name:NavHostFragment -> Sirve para que gestione la navegacion(utilizando el navGraph) y cambia los Fragments
+    cuando el usuario navega, asi mismo gestiona los retrocesos(utilizando defaultNavHost),
+    basicamente agarra el defaultNavHost y el navGraph para que gestione correctamente todoo, desde como mostrar,
+    cuando mostrar, a donde retroceder, como retroceder, etc
+
+
+    -NavController -> Se encarga de realizar la navegación.Permite moverse de una pantalla a otra con código
+    muy simple(va en el codigo).
+    -->
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bnFragments"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/navHostFragment"
+        app:menu="@menu/nav_bottom_menu" /><!--Asociamos el menu con el bottom navigation view-->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

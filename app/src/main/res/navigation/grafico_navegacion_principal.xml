@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/grafico_navegacion_principal"
+    app:startDestination="@id/inicioFragment">
+
+    <fragment
+        android:id="@+id/inicioFragment"
+        android:name="com.cineplus.cineplusproject.ui.InicioFragment"
+        android:label="fragment_inicio"
+        tools:layout="@layout/fragment_inicio" >
+        <action
+            android:id="@+id/action_inicioFragment_to_cineFragment"
+            app:destination="@id/cineFragment" />
+        <action
+            android:id="@+id/action_inicio_to_peliculaDetalle"
+            app:destination="@id/peliculaDetalleFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/peliculaDetalleFragment"
+        android:name="com.cineplus.cineplusproject.ui.PeliculaDetalle"
+        android:label="Detalle de Película"
+        tools:layout="@layout/fragment_pelicula_detalle" >
+
+        <argument
+            android:name="pelicula_id"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_detalle_to_comprar"
+            app:destination="@id/peliculaDetalleComprarFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/peliculaDetalleComprarFragment"
+        android:name="com.cineplus.cineplusproject.ui.PeliculaDetalleComprar"
+        android:label="Comprar Entrada"
+        tools:layout="@layout/fragment_pelicula_detalle_comprar" >
+
+        <argument
+            android:name="pelicula_id"
+            app:argType="integer" />
+        <action
+            android:id="@+id/action_comprar_to_butaca"
+            app:destination="@id/peliculaButacaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/peliculaButacaFragment"
+        android:name="com.cineplus.cineplusproject.ui.PeliculaButaca"
+        android:label="Seleccionar Butacas"
+        tools:layout="@layout/fragment_pelicula_butaca" >
+
+        <argument
+            android:name="pelicula_id"
+            app:argType="integer" />
+        <argument
+            android:name="cine_nombre"
+            app:argType="string" />
+        <argument
+            android:name="hora_seleccionada"
+            app:argType="string" />
+
+        <action
+            android:id="@+id/action_butaca_to_entrada"
+            app:destination="@id/peliculaButacaEntradaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/peliculaButacaEntradaFragment"
+        android:name="com.cineplus.cineplusproject.ui.PeliculaButacaEntrada"
+        android:label="Seleccionar Entradas"
+        tools:layout="@layout/fragment_pelicula_butaca_entrada" >
+
+        <argument
+            android:name="pelicula_id"
+            app:argType="integer" />
+        <argument
+            android:name="cine_nombre"
+            app:argType="string" />
+        <argument
+            android:name="hora_seleccionada"
+            app:argType="string" />
+        <argument
+            android:name="butacas_seleccionadas"
+            app:argType="string" />
+        <action
+            android:id="@+id/action_entrada_to_confirmar"
+            app:destination="@id/peliculaConfirmarCompraFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/peliculaConfirmarCompraFragment"
+        android:name="com.cineplus.cineplusproject.ui.PeliculaConfirmarCompra"
+        android:label="Confirmar Compra"
+        tools:layout="@layout/fragment_pelicula_confirmar_compra" >
+
+        <argument android:name="pelicula_id" app:argType="integer" />
+        <argument android:name="cine_nombre" app:argType="string" />
+        <argument android:name="hora_seleccionada" app:argType="string" />
+        <argument android:name="butacas_seleccionadas" app:argType="string" />
+        <argument android:name="entradas_seleccionadas" app:argType="string" />
+        <argument android:name="monto_total" app:argType="float" />
+
+        <action
+            android:id="@+id/action_confirmar_to_compra_realizada"
+            app:destination="@id/peliculaCompraRealizadaFragment"
+            app:popUpTo="@+id/bottom_inicio"
+            app:popUpToInclusive="false" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/peliculaCompraRealizadaFragment"
+        android:name="com.cineplus.cineplusproject.ui.PeliculaCompraRealizada"
+        android:label="Compra Realizada"
+        tools:layout="@layout/fragment_pelicula_compra_realizada" >
+
+        <argument android:name="pelicula_id" app:argType="integer" />
+        <argument android:name="cine_nombre" app:argType="string" />
+        <argument android:name="hora_seleccionada" app:argType="string" />
+        <argument android:name="butacas_seleccionadas" app:argType="string" />
+        <argument android:name="entradas_seleccionadas" app:argType="string" />
+        <argument android:name="monto_total" app:argType="float" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cineFragment"
+        android:name="com.cineplus.cineplusproject.ui.CineFragment"
+        android:label="fragment_cine"
+        tools:layout="@layout/fragment_cine" >
+        <action
+            android:id="@+id/action_cineFragment_to_dulceriaFragment"
+            app:destination="@id/dulceriaFragment" />
+        <action
+            android:id="@+id/action_cineFragment_to_detalleCineFragment"
+            app:destination="@id/detalleCineFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/detalleCineFragment"
+        android:name="com.cineplus.cineplusproject.ui.DetalleCineFragment"
+        android:label="fragment_detalle_cine"
+        tools:layout="@layout/fragment_detalle_cine" />
+
+    <fragment
+        android:id="@+id/dulceriaFragment"
+        android:name="com.cineplus.cineplusproject.ui.DulceriaFragment"
+        android:label="fragment_dulceria"
+        tools:layout="@layout/fragment_dulceria" >
+        <action
+            android:id="@+id/action_dulceriaFragment_to_cuentaFragment"
+            app:destination="@id/cuentaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/cuentaFragment"
+        android:name="com.cineplus.cineplusproject.ui.cuenta.CuentaFragment"
+        android:label="CuentaFragment"
+        tools:layout="@layout/fragment_cuenta">
+        <action
+            android:id="@+id/action_cuentaFragment_to_resumenCompraFragment"
+            app:destination="@id/resumenCompraFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/resumenCompraFragment"
+        android:name="com.cineplus.cineplusproject.ui.cuenta.ResumenCompraFragment"
+        android:label="Resumen de Compra"
+        tools:layout="@layout/fragment_resumen_compra" />
+
+</navigation>
